@@ -544,7 +544,6 @@ async fn two_pumps_on_one_connection_do_not_cross_talk_or_starve_each_other() {
     /* Opened in this order deliberately: the server treats the first channel
     as the flood, the second as quiet. */
     let flood_channel = handle.channel_open_session().await.expect("a channel");
-    let quiet_channel = handle.channel_open_session().await.expect("a channel");
 
     let flood_bytes = Arc::new(AtomicU64::new(0));
     let flood_collector = Collector {
@@ -559,6 +558,16 @@ async fn two_pumps_on_one_connection_do_not_cross_talk_or_starve_each_other() {
         flood_receiver,
         Arc::new(Counters::default()),
     ));
+
+    /* Only once the flood has a pump reading it. The server starts flooding
+    the moment the first channel opens, and russh hands each channel's
+    messages to a bounded queue, waiting when it is full. Opened before the
+    flood pump existed, the quiet channel's confirmation sat behind a full
+    queue nobody was draining, and the test waited for it forever: #552,
+    twice on macOS CI, reproduced locally by pinning six runs to one core.
+    It is also the order the app has: ADR-0077's second shell opens beside a
+    first whose pump is already running. */
+    let quiet_channel = handle.channel_open_session().await.expect("a channel");
 
     let quiet_bytes = Arc::new(AtomicU64::new(0));
     let quiet_collector = Collector {
@@ -602,7 +611,12 @@ async fn two_pumps_on_one_connection_do_not_cross_talk_or_starve_each_other() {
         "a keystroke on the quiet shell waited {latency:?} behind its sibling's flood"
     );
 
-    let flood_report = flood_pump.await.expect("the flood pump finishes");
+    /* A deadline rather than a bare await: a pump that never finishes is a
+    failure to report, not a reason to hold a CI runner until it is killed. */
+    let flood_report = tokio::time::timeout(std::time::Duration::from_secs(30), flood_pump)
+        .await
+        .expect("the flood pump finishes within 30 seconds")
+        .expect("the flood pump does not panic");
     assert_eq!(
         flood_report.bytes_forwarded, FLOOD_BUDGET,
         "the flood channel's own pump lost bytes while its sibling was quiet"
