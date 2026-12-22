@@ -11,6 +11,32 @@ from 1.0.0. Releases before it could break, and some did.
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-21
+
+Dependency updates for advisories published after 1.0.1. Nothing a person
+does in the application changes, and no key needs rotating.
+
+### Security
+
+- `serde_json` 1.0.157 fixes RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659. The application parses JSON only from its own files in the configuration folder and from its own webview, never from a host, so none of the three is reachable from a server.
+- `p521` 0.14.1 fixes RUSTSEC-2026-0662, a key recovery through `sign_prehash` with a prehash of 66 bytes or more. Nothing here calls it: `ssh-key` signs P-521 keys with SHA-512, which is 64 bytes. No P-521 key needs rotating.
+- `curve25519-dalek` 5.1.0 fixes RUSTSEC-2026-0620, in the AVX-512 backend. The released builds do not compile that backend.
+- `ecdsa`, `elliptic-curve`, `serde` and `pin-project-lite` move off yanked versions.
+
+### Known limitations
+
+- **The installers are not code-signed.** Windows shows SmartScreen and macOS refuses an unsigned application until it is allowed by hand. Each release carries a `SHA256SUMS` file, and `docs/installing.md` says what to expect on each platform. This is a decision, not an oversight: no Windows or Apple signing identity is being bought.
+- **The `.msi` has not been installed by anyone.** The `.exe` was, on Windows. Both install the same application.
+- **A release candidate sorts above its release for `dpkg`**, so `apt` will not upgrade a `1.0.0-rc` package to 1.0.0. `docs/installing.md` says how to get past it.
+- **macOS has never been opened by anyone**, so the Keychain-backed vault, the Cmd clipboard shortcuts and the window chrome there are unexercised. Only Apple Silicon is built.
+- **A Space is a guard, not a boundary.** Holding the button for about 800ms before a command reaches two or more hosts in a production Space stops a slip. It does not stop anyone who wants to send the command, and the core enforces nothing with it.
+- **A host is in one Space.** There is no way yet to reorder Spaces or to move several hosts at once from the interface, and the Space chip does not show how many hosts it holds.
+- **The Logbook does not record file transfers**, has no filters or search, and is read when it opens, not kept current. It keeps 500 events and 64 KiB per host, oldest dropped first. A host that is deleted takes its Logbook with it.
+- **The Bar is a window over the application, not a field in the title row**, and what it remembers as recent lasts until the window closes.
+- **The Hall shows state, not output.** A host's last line is not shown on its plate: that is host output outside a terminal, and ADR-0032 needs its own review first.
+- **`workspace.json` from a version with the map stays on disk**, unread and never deleted. The `previewFeatures` setting is still written and does nothing.
+- **The Spanish copy of the strings added since v0.2.1 has not been reviewed by a native speaker.** English is normative where they disagree.
+
 ## [1.0.1] - 2026-11-25
 
 A fix to the way out of a window that cannot be moved or resized. Nothing else
@@ -1296,7 +1322,8 @@ deliberately labelled one.
 - A connection gives up after twenty seconds (ADR-0016). That number is a
   choice, not a measurement, and there is no setting for it yet.
 
-[Unreleased]: https://github.com/marciopaiva/runic-ssh/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/marciopaiva/runic-ssh/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/marciopaiva/runic-ssh/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/marciopaiva/runic-ssh/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/marciopaiva/runic-ssh/compare/v0.9.0...v1.0.0
 [0.9.0]: https://github.com/marciopaiva/runic-ssh/compare/v0.8.0...v0.9.0
