@@ -47,6 +47,7 @@ jobs:
   audit:
     name: audit / advisories
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Check out
@@ -80,6 +81,7 @@ jobs:
   deny:
     name: deny / licences, bans, sources
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Check out
@@ -134,6 +136,7 @@ jobs:
   pnpm-audit:
     name: audit / npm advisories
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Check out
