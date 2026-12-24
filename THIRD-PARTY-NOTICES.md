@@ -1884,7 +1884,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### @tauri-apps/api 2.11.1 (Apache-2.0 OR MIT)
+### @tauri-apps/api 2.13.0 (Apache-2.0 OR MIT)
 
 ```text
 Apache License
