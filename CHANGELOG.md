@@ -11,11 +11,15 @@ from 1.0.0. Releases before it could break, and some did.
 
 ## [Unreleased]
 
-## [1.0.3] - 2026-12-30
+## [1.0.4] - 2026-12-30
 
 Dependency updates for advisories published after 1.0.2. The advisories concern
 the Linux build; the Tauri update that comes with them reaches every platform.
 Nothing a person does in the application changes, and no key needs rotating.
+
+This is what 1.0.3 was meant to be. That version was tagged and never
+published: its build stopped before the release page, so there are no 1.0.3
+installers. The application is the same apart from the version number.
 
 ### Security
 
@@ -37,6 +41,11 @@ Nothing a person does in the application changes, and no key needs rotating.
 - **The Hall shows state, not output.** A host's last line is not shown on its plate: that is host output outside a terminal, and ADR-0032 needs its own review first.
 - **`workspace.json` from a version with the map stays on disk**, unread and never deleted. The `previewFeatures` setting is still written and does nothing.
 - **The Spanish copy of the strings added since v0.2.1 has not been reviewed by a native speaker.** English is normative where they disagree.
+
+## [1.0.3] - 2026-12-30, not published
+
+Tagged, but the build stopped before publishing anything. Everything in it is
+in 1.0.4.
 
 ## [1.0.2] - 2026-12-21
 
@@ -1349,7 +1358,8 @@ deliberately labelled one.
 - A connection gives up after twenty seconds (ADR-0016). That number is a
   choice, not a measurement, and there is no setting for it yet.
 
-[Unreleased]: https://github.com/marciopaiva/runic-ssh/compare/v1.0.3...HEAD
+[Unreleased]: https://github.com/marciopaiva/runic-ssh/compare/v1.0.4...HEAD
+[1.0.4]: https://github.com/marciopaiva/runic-ssh/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/marciopaiva/runic-ssh/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/marciopaiva/runic-ssh/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/marciopaiva/runic-ssh/compare/v1.0.0...v1.0.1
