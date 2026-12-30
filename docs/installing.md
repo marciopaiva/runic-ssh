@@ -230,22 +230,22 @@ The AppImage is 75 MB against the `.deb`'s 3.4 MB, because it carries the GTK
 and WebKit stack the `.deb` borrows from the system.
 
 It also has a supply chain the rest of this project does not accept. Tauri's
-AppImage bundler downloads its tooling at build time, and two of those downloads
-come from a **mutable** source:
+AppImage bundler downloads its tooling at build time, and one of those downloads
+comes from a **mutable** source:
 
 | Downloaded | Source |
 | --- | --- |
 | `AppRun-x86_64` | a fixed release |
 | `linuxdeploy-x86_64.AppImage` | a fixed release |
-| `linuxdeploy-plugin-gtk.sh` | `raw.githubusercontent.com/.../master` |
-| `linuxdeploy-plugin-gstreamer.sh` | `raw.githubusercontent.com/.../master` |
 | `linuxdeploy-plugin-appimage` | the `continuous` tag |
 
 `gate.yml` pins every GitHub Action to a commit rather than a tag, because
 section 4 of `docs/security-model.md` names a supply chain attacker as an
-adversary and a tag can be moved. A shell script fetched from a `master` branch
-and executed during the build is the same exposure, one layer down, and it is
-not ours to pin.
+adversary and a tag can be moved. A plugin fetched from the `continuous` tag and
+executed during the build is the same exposure, one layer down, and it is not
+ours to pin. Up to v1.0.2 two more were in this table: the GTK and GStreamer
+plugin scripts came from a `master` branch. Since Tauri 2.13 they are compiled
+into the bundler.
 
 Prefer the `.deb` or the `.rpm` on Linux. The AppImage is built because it is
 the only format that runs on a distribution we did not package for.

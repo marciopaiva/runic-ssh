@@ -176,7 +176,11 @@ jobs:
         shell: bash
         run: |
           mkdir -p artifacts
-          find src-tauri/target/release/bundle -type f \
+          # An installer sits directly in its format's directory, and nothing
+          # below that is one. Since 2.13 the Tauri bundler keeps a copy of
+          # linuxdeploy, itself an AppImage, in `appimage/tools/`, and a search
+          # with no depth collected it. That stopped the v1.0.3 release.
+          find src-tauri/target/release/bundle -mindepth 2 -maxdepth 2 -type f \
             \( -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' \
                -o -name '*.msi' -o -name '*.exe' -o -name '*.dmg' \) \
             -print0 |
